@@ -10,10 +10,10 @@ enum Cartesian::Axis : short
     Vertical
 };
 
-void Cartesian::DrawPlane(int scale, Color color)
+void Cartesian::DrawPlane(int scale, float zoom, Color color)
 {
-    Cartesian::DrawAxis(Horizontal, scale, color);
-    Cartesian::DrawAxis(Vertical, scale, color);
+    Cartesian::DrawAxis(Horizontal, scale, zoom, color);
+    Cartesian::DrawAxis(Vertical, scale, zoom, color);
 }
 
 void Cartesian::DrawCoordinates(Vector2 mouseCartesianPosition, Color color)
@@ -23,7 +23,7 @@ void Cartesian::DrawCoordinates(Vector2 mouseCartesianPosition, Color color)
     DrawText(text, SCREEN_WIDTH - 60, SCREEN_HEIGHT - 20, 10, color);
 }
 
-Vector2 Cartesian::GetPosition(Vector2 screenPosition, int scale)
+Vector2 Cartesian::GetPosition(Vector2 screenPosition, int scale, float zoom)
 {
     return (Vector2)
     {
@@ -32,7 +32,7 @@ Vector2 Cartesian::GetPosition(Vector2 screenPosition, int scale)
     };
 }
 
-void Cartesian::DrawAxis(Axis axis, int scale, Color color)
+void Cartesian::DrawAxis(Axis axis, int scale, float zoom, Color color)
 {
     float limit;
 
@@ -88,9 +88,9 @@ void Cartesian::DrawAxis(Axis axis, int scale, Color color)
         }
 
         char text[5];
-        snprintf(text, 5, "%.2f", i * -1);
+        snprintf(text, 5, "%.2f", i * -1 / zoom);
         DrawText(text, negativeEndPos.x + textOffsetX, negativeEndPos.y + textOffsetY, 10, color);
-        snprintf(text, 5, "%.2f", i);
+        snprintf(text, 5, "%.2f", i / zoom);
         DrawText(text, positiveEndPos.x + textOffsetX, positiveEndPos.y + textOffsetY, 10, color);
 
         DrawLineV(negativeStartPos, negativeEndPos, color);

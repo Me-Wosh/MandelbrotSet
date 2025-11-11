@@ -56,7 +56,7 @@ std::vector<Vector2> Mandelbrot::GetStablePositions(int width, int height, int s
         for (int j = 0; j < height; j++)
         {
             Vector2 screenPosition = (Vector2){ (float)i, (float)j };
-            Vector2 cartesianPosition = Cartesian::GetPosition(screenPosition, scale);
+            Vector2 cartesianPosition = Cartesian::GetPosition(screenPosition, scale, 1);
 
             std::complex<float> z(0, 0);
             std::complex<float> c(cartesianPosition.x, cartesianPosition.y);
@@ -67,7 +67,7 @@ std::vector<Vector2> Mandelbrot::GetStablePositions(int width, int height, int s
             {
                 std::complex<float> result = Function(z, c);
 
-                if (isinf(result.real()) || isinf(result.imag()))
+                if (IsOutOfBounds(result))
                 {
                     positions.pop_back();
                     break;
@@ -85,4 +85,9 @@ std::vector<Vector2> Mandelbrot::GetStablePositions(int width, int height, int s
 std::complex<float> Mandelbrot::Function(std::complex<float> z, std::complex<float> c)
 {
     return z*z + c;
+}
+
+bool Mandelbrot::IsOutOfBounds(std::complex<float> z)
+{
+    return abs(z.real()) > 2 || abs(z.imag()) > 2;
 }

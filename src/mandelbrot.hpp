@@ -12,4 +12,5 @@ public:
 
 private:
     static std::complex<float> Function(std::complex<float> z, std::complex<float> c);
+    static bool IsOutOfBounds(std::complex<float> z);
 };
